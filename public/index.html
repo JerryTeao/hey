@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍕 Pentagon Pizza Index</title>
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🍕</span>
+      <div>
+        <h1>Pentagon Pizza Index</h1>
+        <p class="tagline">Tracking late-night pizza activity near the Pentagon as an informal tension gauge</p>
+      </div>
+    </div>
+    <div class="status">
+      <span id="conn-dot" class="dot offline"></span>
+      <span id="conn-text">connecting…</span>
+      <span id="mode-badge" class="badge">—</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="alert-banner" class="alert level-LOW">
+      <div class="alert-left">
+        <div class="alert-level" id="alert-level">LOW</div>
+        <div class="alert-blurb" id="alert-blurb">Initializing…</div>
+      </div>
+      <div class="gauge">
+        <svg viewBox="0 0 200 120" id="gauge-svg">
+          <path d="M20 110 A 80 80 0 0 1 180 110" fill="none" stroke="#2a2f3a" stroke-width="16" stroke-linecap="round" />
+          <path id="gauge-arc" d="M20 110 A 80 80 0 0 1 180 110" fill="none" stroke="#4ade80" stroke-width="16" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" />
+        </svg>
+        <div class="gauge-value"><span id="index-value">0</span><small>/100</small></div>
+        <div class="gauge-label">PIZZA INDEX</div>
+      </div>
+    </section>
+
+    <section id="event-row" class="event hidden">
+      <span class="event-pulse"></span>
+      <span id="event-label">—</span>
+    </section>
+
+    <div class="grid">
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <h2>Index — last 12h</h2>
+          <div class="controls">
+            <button id="btn-spike" class="btn btn-danger">⚡ Simulate surge</button>
+            <button id="btn-relax" class="btn">Reset calm</button>
+          </div>
+        </div>
+        <canvas id="chart"></canvas>
+      </section>
+
+      <section class="panel map-panel">
+        <div class="panel-head"><h2>Monitored venues</h2></div>
+        <div id="map"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Venue activity</h2>
+        <span class="hint">sorted by anomaly · bar = current busyness · marker = typical</span>
+      </div>
+      <div id="venues" class="venue-list"></div>
+    </section>
+
+    <footer class="foot">
+      <p>
+        Inspired by the “Pentagon Pizza Index” OSINT folklore. This dashboard is a
+        functional replica for demonstration. Readings are <strong id="foot-mode">simulated</strong>
+        unless a live data source is configured. Not affiliated with the U.S. Department of Defense.
+      </p>
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

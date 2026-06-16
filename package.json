@@ -1,0 +1,22 @@
+{
+  "name": "pentagon-pizza-index",
+  "version": "1.0.0",
+  "description": "Live replica of the Pentagon Pizza Index — tracking late-night pizzeria activity near the Pentagon as an informal geopolitical-tension indicator.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "osint",
+    "pentagon",
+    "pizza-index",
+    "popular-times",
+    "dashboard"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
